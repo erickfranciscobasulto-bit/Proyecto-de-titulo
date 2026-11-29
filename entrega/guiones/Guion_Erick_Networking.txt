@@ -1,0 +1,66 @@
+GUION ERICK BASULTO - INFRAESTRUCTURA DE RED
+Proyecto Agroprodel Ltda. - Defensa de titulo
+Duracion aproximada: 3 min 10 s (incluye el video)
+Las frases entre corchetes son el enlace hacia la diapositiva siguiente.
+
+------------------------------------------------------------
+1. FASES DEL PROYECTO (aprox. 20 s)
+------------------------------------------------------------
+"La ejecucion abarco dieciocho semanas bajo el marco Scrum, organizadas en tres etapas con un hito de control cada una. Inicialmente, el levantamiento de las cuatro localidades, el direccionamiento VLSM e IPv6 y la seleccion del equipamiento. Posteriormente, el despliegue simultaneo de red, telefonia, nube e IoT. Por ultimo, la validacion, la evaluacion economica y el cierre."
+[El detalle de cada actividad lo expone Salvador en la Carta Gantt.]
+
+------------------------------------------------------------
+2. DIAGRAMA ACTUAL (aprox. 20 s)
+------------------------------------------------------------
+"Este era el escenario inicial: cada oficina dependia del router entregado por el proveedor y de switches no administrables en cascada, sin segmentacion, conformando un unico dominio de broadcast. Asimismo, no existian enlaces privados entre localidades, redundancia ni supervision, y la telefonia operaba con lineas analogicas independientes. En consecuencia, la falla de un solo equipo podia paralizar la operacion completa."
+[Para revertir este escenario, estructuramos la solucion en cuatro capas.]
+
+------------------------------------------------------------
+3. SOLUCION INTEGRAL EN 4 CAPAS (aprox. 22 s)
+------------------------------------------------------------
+"El modelo es jerarquico: cada nivel se sustenta en el inferior. La base es una infraestructura convergente que integra VLAN, EtherChannel, GRE sobre IPsec, OSPF, QoS y firewall. Sobre ella operan la telefonia IP y los servicios alojados en AWS; en el tercer nivel, el SOC supervisa el conjunto; y en la cuspide, el riego automatizado. Dada esta dependencia, la base se concibio redundante y cifrada."
+[Trasladado a la topologia, el diseno se materializa asi.]
+
+------------------------------------------------------------
+4. DIAGRAMA FINAL (aprox. 22 s)
+------------------------------------------------------------
+"La arquitectura responde al modelo modular de Cisco. En la casa matriz, la distribucion concentra la capa de acceso bajo un nucleo colapsado. En el perimetro, R-TEMUCO cumple la funcion de hub y de terminacion de la VPN hacia AWS, resguardado por OPNsense. Paralelamente, las tres sucursales replican el esquema a menor escala, cada una con su propio enlace cifrado."
+[Revisemos primero el interior de cada localidad.]
+
+------------------------------------------------------------
+5. RED LAN (aprox. 23 s)
+------------------------------------------------------------
+"Internamente, el trafico se segmenta en VLAN por funcion, con router-on-a-stick, asignacion DHCP por segmento y PAT hacia Internet. Para garantizar continuidad, los uplinks se agregan mediante EtherChannel LACP, y Rapid-PVST+ establece a la distribucion como puente raiz, tal como evidencia la captura. Complementariamente, una ACL aisla los departamentos y la administracion se restringe a la VLAN 99."
+[Resuelto el ambito local, el desafio siguiente fue interconectar los emplazamientos.]
+
+------------------------------------------------------------
+6. INTERCONEXION DE SEDES (aprox. 24 s)
+------------------------------------------------------------
+"Las sucursales convergen hacia Temuco en una topologia hub-and-spoke, mediante tuneles GRE protegidos con IPsec AES-256. Como se aprecia, las asociaciones de seguridad permanecen en QM_IDLE y OSPF mantiene sus tres adyacencias en FULL. De este modo, la matriz aprende dinamicamente las rutas remotas y redistribuye el prefijo de AWS. A ello se suma una QoS que prioriza la voz con EF y la senalizacion SIP con CS3."
+[Todo este flujo confluye en un unico punto de control: el firewall.]
+
+------------------------------------------------------------
+7. FIREWALL OPNSENSE + VIDEO
+------------------------------------------------------------
+Antes del video (aprox. 12 s):
+"OPNsense aplica el principio de minimo privilegio: en la interfaz WAN admite exclusivamente IKE, NAT-T y ESP provenientes de las sucursales, mientras que en la LAN solo autoriza el monitoreo del SOC a traves de la VPN. Pero mas que describirlo, mostremoslo."
+>> (iniciar el video)
+
+Durante el video (aprox. 25 s):
+"El equipo de Concepcion obtiene su direccion por DHCP y el router registra la asignacion. A continuacion, alcanza los servidores de la matriz a traves del tunel, en tanto la ACL rechaza el acceso a otro departamento. Seguidamente, se desactiva un miembro del EtherChannel sin perdida de conectividad. Para concluir, el firewall descarta en tiempo real el trafico no autorizado."
+[Sobre esta base segura, Salvador presenta la telefonia IP.]
+
+------------------------------------------------------------
+8. INTEGRACION ENTRE AREAS (aprox. 22 s) - despues del IoT de Nabidh
+------------------------------------------------------------
+"Esta matriz sintetiza que aporta cada area y quien lo consume. Los segmentos creados en la red los utilizan la telefonia, el SOC y el IoT; a su vez, los tuneles transportan tanto llamadas como telemetria. Adicionalmente, la opcion 150 de DHCP aprovisiona los terminales y la VPN hacia AWS canaliza la supervision y los datos del riego. Por lo tanto, la falla de cualquier componente repercute en el resto."
+[Para comprobarlo en la practica, Salvador recorre un caso real de extremo a extremo.]
+
+============================================================
+RESPUESTAS DE APOYO (si la comision pregunta)
+============================================================
+- Por que no BGP: BGP enruta entre sistemas autonomos distintos. Agroprodel es un solo dominio con cuatro sedes y un enlace por sede; OSPF converge en segundos y basta. BGP aplicaria con multihoming y ASN propio.
+- Situacion inicial: la red crecio de forma organica, agregando switches en cascada sin diseno. Esos equipos no admiten VLAN, LACP, Rapid-PVST+, QoS ni SNMP, y la empresa definio estandarizar con Cisco.
+- Usuarios por sede: Temuco 88, Talca 76, Concepcion 51, Los Angeles 31 (total 246).
+- Ping bloqueado en el video: la ACL DEPTOS-IN solo permite Internet y la red de servidores; el trafico lateral se bloquea y queda registrado.
+- Servidor que conecta con AWS: SRV-NOC (10.40.1.30), strongSwan IKEv2 con R-TEMUCO; la ruta 10.40.0.0/16 se redistribuye en OSPF.
