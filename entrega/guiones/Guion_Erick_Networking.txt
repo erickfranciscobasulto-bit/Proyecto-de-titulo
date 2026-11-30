@@ -1,60 +1,62 @@
 GUION ERICK BASULTO - INFRAESTRUCTURA DE RED
 Proyecto Agroprodel Ltda. - Defensa de titulo
-Version breve: aprox. 17 s por diapositiva (total aprox. 2 min 30 s con el video)
+17 s por diapositiva; diapositiva 14 con video: 46 s. Total aprox. 2 min 45 s
 Las frases entre corchetes son el enlace hacia la diapositiva siguiente.
 
 ------------------------------------------------------------
-1. FASES DEL PROYECTO (aprox. 17 s)
+DIAPOSITIVA 7 - FASES DEL PROYECTO (aprox. 17 s)
 ------------------------------------------------------------
-"El proyecto se ejecuto en dieciocho semanas bajo Scrum, en tres etapas con un hito de control cada una: diseno y direccionamiento; despliegue simultaneo de red, telefonia, nube e IoT; y finalmente validacion, evaluacion economica y cierre."
-[El detalle lo expone Salvador en la Carta Gantt.]
+"El proyecto se desarrollo en dieciocho semanas con Scrum, divididas en tres fases con un hito de control cada una. Primero, el diseno y el plan de direccionamiento; luego, la implementacion en paralelo de red, telefonia, nube e IoT; y por ultimo, las pruebas, la evaluacion economica y el cierre."
+[Las actividades en detalle las presenta Salvador en la Carta Gantt.]
 
 ------------------------------------------------------------
-2. DIAGRAMA ACTUAL (aprox. 17 s)
+DIAPOSITIVA 9 - DIAGRAMA ACTUAL (aprox. 17 s)
 ------------------------------------------------------------
-"Cada oficina dependia del router del proveedor y de switches no administrables en cascada, sin segmentacion ni redundancia. Las localidades no estaban enlazadas, no habia supervision y la telefonia era analogica. En consecuencia, un solo equipo podia detener la operacion."
-[Para revertirlo, estructuramos la solucion en cuatro capas.]
+"Al inicio, cada sede operaba con el router del proveedor y switches no administrables conectados en cascada: una red plana, sin VLAN ni enlaces redundantes. No existia conexion privada entre sedes ni monitoreo, y la telefonia era analogica. Por lo tanto, la falla de un solo equipo detenia la sede."
+[Para resolverlo, organizamos la solucion en cuatro capas.]
 
 ------------------------------------------------------------
-3. SOLUCION INTEGRAL EN 4 CAPAS (aprox. 17 s)
+DIAPOSITIVA 10 - SOLUCION INTEGRAL EN 4 CAPAS (aprox. 17 s)
 ------------------------------------------------------------
-"Cada capa se sustenta en la inferior. La base es la red convergente; sobre ella, la telefonia IP y los servicios en AWS; luego, el SOC que supervisa el conjunto; y en la cuspide, el riego IoT. Por eso, la base se diseno redundante y cifrada."
-[Trasladado a la topologia, queda asi.]
+"La solucion funciona por capas, donde cada una depende de la anterior. La base es la red convergente; sobre ella operan la telefonia IP y los servicios en AWS; luego, el SOC supervisa todo el conjunto; y en la parte superior esta el riego IoT. Por esa razon, la base es redundante y cifrada."
+[Llevado a la topologia, el diseno queda asi.]
 
 ------------------------------------------------------------
-4. DIAGRAMA FINAL (aprox. 17 s)
+DIAPOSITIVA 11 - DIAGRAMA FINAL (aprox. 17 s)
 ------------------------------------------------------------
-"Aplicamos el modelo modular de Cisco: en Temuco, un nucleo colapsado; en el perimetro, R-TEMUCO como hub de los tuneles y extremo de la VPN hacia AWS, protegido por OPNsense; y tres sucursales que replican el esquema a menor escala."
-[Revisemos el interior de cada localidad.]
+"Seguimos el modelo modular de Cisco. En Temuco, la distribucion cumple tambien el rol de nucleo. En el borde, R-TEMUCO es el punto central de los tuneles y el extremo de la VPN hacia AWS, protegido por OPNsense. Las tres sucursales repiten el mismo esquema, cada una con su tunel cifrado."
+[Veamos primero como funciona cada sede por dentro.]
 
 ------------------------------------------------------------
-5. RED LAN (aprox. 17 s)
+DIAPOSITIVA 12 - RED LAN (aprox. 17 s)
 ------------------------------------------------------------
-"Cada sede segmenta su trafico en VLAN, con router-on-a-stick, DHCP y PAT. Los uplinks se agregan con EtherChannel LACP y Rapid-PVST+ fija a la distribucion como raiz. Ademas, una ACL aisla los departamentos y la gestion se limita a la VLAN 99."
-[Resuelto lo local, faltaba interconectar.]
+"Dentro de cada sede, el trafico se separa en VLAN por funcion, y el router entrega DHCP y salida a Internet con PAT. Los enlaces entre switches se agrupan con EtherChannel LACP, y Rapid-PVST+ define a la distribucion como raiz. Ademas, una ACL aisla los departamentos y la gestion solo se permite desde la VLAN 99."
+[Con cada sede resuelta, el siguiente paso fue unirlas.]
 
 ------------------------------------------------------------
-6. INTERCONEXION DE SEDES (aprox. 17 s)
+DIAPOSITIVA 13 - INTERCONEXION DE SEDES (aprox. 17 s)
 ------------------------------------------------------------
-"Las sucursales se unen a Temuco en hub-and-spoke con GRE sobre IPsec AES-256. La captura confirma los tuneles en QM_IDLE y tres adyacencias OSPF en FULL, que distribuyen las rutas y el prefijo de AWS. La QoS prioriza la voz con EF."
-[Todo este flujo confluye en el firewall.]
+"Las sucursales se conectan a Temuco en hub-and-spoke, mediante tuneles GRE cifrados con IPsec AES-256. La captura confirma los tres tuneles activos y OSPF con sus tres vecinos en FULL, que distribuyen las rutas de cada sede y la de AWS. A su vez, la QoS da prioridad a la voz."
+[Todo este trafico entra por un unico punto de control: el firewall.]
 
 ------------------------------------------------------------
-7. FIREWALL OPNSENSE + VIDEO
+DIAPOSITIVA 14 - FIREWALL OPNSENSE + VIDEO (aprox. 46 s)
 ------------------------------------------------------------
 Antes del video (aprox. 10 s):
-"OPNsense aplica minimo privilegio: en la WAN solo admite IKE, NAT-T y ESP de las sucursales, y en la LAN solo el monitoreo del SOC. Mas que describirlo, mostremoslo."
->> (iniciar el video)
+"El firewall aplica minimo privilegio: desde Internet solo acepta los tuneles de las sucursales, y hacia la red interna solo permite el monitoreo del SOC. Mas que describirlo, veamoslo funcionando."
+>> (iniciar el video, 36 s)
 
-Durante el video (aprox. 17 s):
-"El equipo obtiene su IP por DHCP y alcanza la matriz por el tunel, mientras la ACL bloquea otro departamento. Luego cae un enlace del EtherChannel sin perdida de servicio, y el firewall descarta en tiempo real lo no autorizado."
-[Sobre esta base segura, Salvador presenta la telefonia IP.]
+Durante el video (primeros 20 s):
+"El PC obtiene su direccion por DHCP y llega a los servidores de Temuco por el tunel, mientras la ACL bloquea el acceso a otro departamento. Luego cae un enlace del EtherChannel y la conexion continua sin perdidas. Finalmente, el firewall bloquea en tiempo real el trafico no autorizado."
+
+Al terminar el video:
+[Sobre esta red segura, Salvador presenta la telefonia IP.]
 
 ------------------------------------------------------------
-8. INTEGRACION ENTRE AREAS (aprox. 17 s) - despues del IoT de Nabidh
+DIAPOSITIVA 21 - INTEGRACION ENTRE AREAS (aprox. 17 s) - despues del IoT de Nabidh
 ------------------------------------------------------------
-"Esta matriz muestra que aporta cada area y quien lo usa: las VLAN sirven a telefonia, SOC e IoT; los tuneles llevan llamadas y telemetria; y la VPN hacia AWS concentra la supervision. Por lo tanto, una falla repercute en todo."
-[Para comprobarlo, Salvador recorre un caso real de extremo a extremo.]
+"Esta tabla muestra que aporta cada area y quien lo utiliza. Las VLAN de la red las usan la telefonia, el SOC y el IoT; los tuneles transportan las llamadas y el monitoreo; y la VPN hacia AWS concentra la supervision. Por eso, si falla una pieza, se afectan las demas."
+[Para verlo en la practica, Salvador recorre un caso real de principio a fin.]
 
 ============================================================
 RESPUESTAS DE APOYO (si la comision pregunta)
