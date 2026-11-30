@@ -55,7 +55,7 @@ Al terminar el video:
 ------------------------------------------------------------
 DIAPOSITIVA 21 - INTEGRACION ENTRE AREAS (aprox. 17 s) - despues del IoT de Nabidh
 ------------------------------------------------------------
-"Esta tabla muestra que aporta cada area y quien lo utiliza. Las VLAN de la red las usan la telefonia, el SOC y el IoT; los tuneles transportan las llamadas y el monitoreo; y la VPN hacia AWS concentra la supervision. Por eso, si falla una pieza, se afectan las demas."
+"Esta tabla muestra que aporta cada area y quien lo utiliza. Las VLAN de la red las usan la telefonia, el SOC y el IoT; los tuneles transportan las llamadas y el monitoreo; y la VPN hacia AWS concentra la supervision. Por eso, estos componentes compartidos se disenaron con redundancia y monitoreo permanente."
 [Para verlo en la practica, Salvador recorre un caso real de principio a fin.]
 
 ============================================================
